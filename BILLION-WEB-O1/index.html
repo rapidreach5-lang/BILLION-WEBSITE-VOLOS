@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>billion — Our Coffee? One in a Billion | Volos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFFFF;
+      --surface-alt: #F2ECE1;
+      --ink: #241914;
+      --ink-muted: #5F514A;
+      --ink-soft: #8C7E76;
+      --accent: #9E7B47;
+      --accent-soft: rgba(158, 123, 71, 0.13);
+      --open-bg: rgba(46, 125, 87, 0.12);
+      --open-ink: #226645;
+      --closed-bg: rgba(138, 63, 49, 0.12);
+      --closed-ink: #7D3528;
+      --border: #E5DDD0;
+      --border-strong: #D3C8B8;
+      --shadow-sm: 0 2px 10px rgba(36, 25, 20, 0.04);
+      --shadow-md: 0 12px 28px rgba(36, 25, 20, 0.08);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-script: "Caveat", cursive;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 246, 238, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-script);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status-pill.is-open {
+      background: var(--open-bg);
+      color: var(--open-ink);
+    }
+
+    .status-pill.is-closed {
+      background: var(--closed-bg);
+      color: var(--closed-ink);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .lang-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--ink-muted);
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Desktop Hero */
+    .hero-section {
+      padding: 48px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(40px, 5vw, 62px);
+      font-weight: 500;
+      line-height: 1.03;
+      margin-bottom: 14px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 480px;
+      margin-bottom: 22px;
+    }
+
+    .quick-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quick-btn:active {
+      transform: scale(0.98);
+    }
+
+    .quick-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .quick-btn.primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      min-height: 46px;
+      padding: 11px 20px;
+    }
+
+    /* Brand Card */
+    .brand-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .brand-canvas {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 16px 18px;
+    }
+
+    .hand-top {
+      font-family: var(--font-script);
+      font-size: 22px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .crown-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .hand-tagline {
+      font-family: var(--font-script);
+      font-size: 23px;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+
+    .emblem-title {
+      font-family: var(--font-script);
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 0.96;
+      color: var(--ink);
+      margin: 4px 0 6px;
+    }
+
+    .hand-bottom {
+      font-family: var(--font-script);
+      font-size: 21px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Main Sections on PC */
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-bottom: 56px;
+    }
+
+    .sheet-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .sheet-meta {
+      font-size: 12px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-muted);
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .menu-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .menu-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .menu-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .menu-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .menu-tag {
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .split-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .hours-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .hours-day {
+      color: var(--ink-muted);
+    }
+
+    .hours-time {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .address-line {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .info-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .action-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      transition: all 0.16s ease;
+    }
+
+    .mini-btn.dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .toast {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      min-height: 18px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-soft);
+      padding-bottom: 28px;
+    }
+
+    /* Phone Aesthetic Mode (≤ 640px) */
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-links,
+      .eyebrow {
+        display: none;
+      }
+
+      .nav-inner {
+        min-height: 62px;
+      }
+
+      .brand-wordmark {
+        font-size: 28px;
+      }
+
+      .hero-section {
+        padding: 16px 0 12px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .brand-card {
+        order: -1;
+        padding: 18px 16px;
+        border-radius: 24px;
+      }
+
+      .brand-canvas {
+        padding: 18px 12px 14px;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        font-size: 34px;
+        text-align: center;
+        margin-bottom: 6px;
+      }
+
+      .hero-sub {
+        font-size: 13px;
+        text-align: center;
+        max-width: 34ch;
+        margin: 0 auto 14px;
+      }
+
+      .quick-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .quick-btn.primary {
+        grid-column: 1 / -1;
+        min-height: 50px;
+        font-size: 14px;
+      }
+
+      .quick-btn {
+        min-height: 46px;
+        border-radius: 16px;
+      }
+
+      .sections-stack {
+        gap: 14px;
+        padding-bottom: 24px;
+      }
+
+      .sheet-card {
+        padding: 18px 16px;
+        border-radius: 24px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .menu-list,
+      .split-cards {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .menu-row {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo" aria-label="billion Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18h18" />
+            <path d="M4 18L2.5 8l5.5 4.5L12 6l4 6.5L21.5 8 20 18H4z" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">billion</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#menu" data-i18n="navMenu">Menu</a>
+        <a href="#hours" data-i18n="navHours">Hours</a>
+        <a href="#location" data-i18n="navLocation">Location</a>
+      </nav>
+
+      <div class="top-right">
+        <span class="status-pill is-open" id="statusPill">
+          <span class="status-dot"></span>
+          <span id="statusText">Open Now</span>
+        </span>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="el">EL</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="eyebrow">28is Oktovriou 137 &amp; Topali · Volos</span>
+          </div>
+          <h1 data-i18n="heroTitle">Our coffee? <em>One in a billion.</em></h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            28is Oktovriou 137 &amp; Topali, Volos · Espresso, smoothies &amp; open toasts.
+          </p>
+
+          <div class="quick-grid" aria-label="Quick actions">
+            <a href="#menu" class="quick-btn primary" data-i18n="browseMenu">Browse Menu</a>
+            <a
+              href="https://wolt.com/en/grc/volos/restaurant/billion-dollar-coffee-bar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="quick-btn"
+              data-i18n="orderWolt"
+            >
+              Wolt Delivery
+            </a>
+            <a
+              href="https://www.e-food.gr/delivery/volos/billion"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="quick-btn"
+              data-i18n="orderEfood"
+            >
+              efood Delivery
+            </a>
+            <a
+              href="https://www.instagram.com/billion.est"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="quick-btn"
+            >
+              @billion.est
+            </a>
+            <a href="tel:2421028188" class="quick-btn" data-i18n="callBtn">
+              Call 24210 28188
+            </a>
+          </div>
+        </div>
+
+        <aside class="brand-card" aria-label="billion Volos">
+          <div class="brand-canvas">
+            <div class="hand-top">28hs Oktovriou 137</div>
+            <div class="crown-row" aria-hidden="true">
+              <svg width="30" height="20" viewBox="0 0 36 24" fill="none" stroke="#9E7B47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 19h26" />
+                <path d="M7 19L4 7l8.5 6L18 4l5.5 9L32 7l-3 12H7z" />
+              </svg>
+            </div>
+            <div class="hand-tagline" data-i18n="cardTagline">our coffee? one in a billion</div>
+            <div class="emblem-title">billion</div>
+            <div class="hand-bottom">Volos, Greece</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container sections-stack">
+      <section class="sheet-card" id="menu">
+        <div class="sheet-head">
+          <h2 data-i18n="menuTitle">Menu</h2>
+          <span class="sheet-meta" data-i18n="menuMeta">In-store &amp; Delivery</span>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Menu categories">
+          <button class="filter-btn active" data-filter="all" data-i18n="catAll">All</button>
+          <button class="filter-btn" data-filter="coffee" data-i18n="catCoffee">Coffee &amp; Chocolate</button>
+          <button class="filter-btn" data-filter="smoothies" data-i18n="catSmoothies">Smoothies &amp; Cold</button>
+          <button class="filter-btn" data-filter="toasts" data-i18n="catToasts">Open Toasts</button>
+        </div>
+
+        <div class="menu-list" id="menuList"></div>
+      </section>
+
+      <div class="split-cards">
+        <section class="sheet-card" id="hours">
+          <div class="sheet-head">
+            <h2 data-i18n="hoursTitle">Hours</h2>
+            <span class="sheet-meta">Volos · EET</span>
+          </div>
+          <ul class="hours-list" id="hoursList"></ul>
+        </section>
+
+        <section class="sheet-card" id="location">
+          <div class="sheet-head">
+            <h2 data-i18n="locTitle">Location</h2>
+            <span class="sheet-meta">Volos 382 21</span>
+          </div>
+          <p class="address-line">28is Oktovriou 137 &amp; Topali, Volos</p>
+          <p class="info-sub" data-i18n="locSub">Tap below for directions, to copy the street address, or to call.</p>
+
+          <div class="action-stack">
+            <button class="mini-btn dark" id="copyAddressBtn" data-i18n="copyAddress">Copy Address</button>
+            <a
+              class="mini-btn"
+              href="https://www.google.com/maps/search/?api=1&query=Billion+28is+Oktovriou+137+Volos"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="openMaps"
+            >
+              Google Maps
+            </a>
+            <a class="mini-btn" href="tel:2421028188" data-i18n="callShort">Call Store</a>
+            <a
+              class="mini-btn"
+              href="https://www.instagram.com/billion.est"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+          </div>
+          <div class="toast" id="toastMsg" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-note">
+    billion · 28is Oktovriou 137 &amp; Topali · Volos, Greece
+  </footer>
+
+  <script>
+    const MENU_ITEMS = [
+      {
+        category: "coffee",
+        price: "From €2.40",
+        tag: { en: "Popular", el: "Δημοφιλές" },
+        name: { en: "Freddo Espresso", el: "Freddo Espresso" },
+        desc: {
+          en: "Chilled espresso with a smooth, dense crema.",
+          el: "Δροσερός freddo espresso με πλούσιο καϊμάκι."
+        }
+      },
+      {
+        category: "coffee",
+        price: "From €2.50",
+        tag: { en: "Popular", el: "Δημοφιλές" },
+        name: { en: "Freddo Cappuccino", el: "Freddo Cappuccino" },
+        desc: {
+          en: "Cold espresso layered with light frothed milk.",
+          el: "Παγωμένος espresso με απαλό, κρύο αφρόγαλα."
+        }
+      },
+      {
+        category: "coffee",
+        price: "From €2.70",
+        tag: { en: "Hot & Cold", el: "Ζεστό & Κρύο" },
+        name: { en: "Cappuccino Latte & Chocolate", el: "Cappuccino Latte & Σοκολάτα" },
+        desc: {
+          en: "Smooth espresso latte or chocolate drink with milk of choice.",
+          el: "Απαλός espresso latte ή σοκολάτα με γάλα επιλογής."
+        }
+      },
+      {
+        category: "smoothies",
+        price: "From €4.00",
+        tag: { en: "Fruit & Protein", el: "Φρούτα & Πρωτεΐνη" },
+        name: { en: "Fruit & Protein Smoothies", el: "Smoothies Φρούτων & Πρωτεΐνης" },
+        desc: {
+          en: "Blended fruit mixes with mango, pineapple, berries, or protein.",
+          el: "Συνδυασμοί με μάνγκο, ανανά, κόκκινα φρούτα ή πρωτεΐνη."
+        }
+      },
+      {
+        category: "toasts",
+        price: "From €4.00",
+        tag: { en: "Savory", el: "Αλμυρό" },
+        name: { en: "Savory Open Toasts", el: "Αλμυρά Open Toasts" },
+        desc: {
+          en: "Multigrain toast with avocado & egg, feta mousse, or turkey.",
+          el: "Πολύσπορο ψωμί με αβοκάντο & αυγό, μους φέτας ή γαλοπούλα."
+        }
+      },
+      {
+        category: "toasts",
+        price: "From €3.50",
+        tag: { en: "Sweet", el: "Γλυκό" },
+        name: { en: "Sweet Open Toasts & Bites", el: "Γλυκά Open Toasts & Σνακ" },
+        desc: {
+          en: "Peanut butter, cocoa tahini, or praline & banana on toast.",
+          el: "Φυστικοβούτυρο, ταχίνι κακάο ή πραλίνα & μπανάνα."
+        }
+      }
+    ];
+
+    const SCHEDULE = [
+      { day: { en: "Monday", el: "Δευτέρα" }, dayIndex: 1, openMin: 8 * 60, closeMin: 16 * 60 + 30, label: "08:00 – 16:30" },
+      { day: { en: "Tuesday", el: "Τρίτη" }, dayIndex: 2, openMin: 8 * 60, closeMin: 21 * 60, label: "08:00 – 21:00" },
+      { day: { en: "Wednesday", el: "Τετάρτη" }, dayIndex: 3, openMin: 8 * 60, closeMin: 16 * 60 + 30, label: "08:00 – 16:30" },
+      { day: { en: "Thursday", el: "Πέμπτη" }, dayIndex: 4, openMin: 8 * 60, closeMin: 21 * 60, label: "08:00 – 21:00" },
+      { day: { en: "Friday", el: "Παρασκευή" }, dayIndex: 5, openMin: 8 * 60, closeMin: 21 * 60, label: "08:00 – 21:00" },
+      { day: { en: "Saturday", el: "Σάββατο" }, dayIndex: 6, openMin: 8 * 60 + 30, closeMin: 16 * 60 + 30, label: "08:30 – 16:30" },
+      { day: { en: "Sunday", el: "Κυριακή" }, dayIndex: 0, openMin: null, closeMin: null, label: { en: "Closed", el: "Κλειστά" } }
+    ];
+
+    const COPY = {
+      en: {
+        navMenu: "Menu",
+        navHours: "Hours",
+        navLocation: "Location",
+        eyebrow: "28is Oktovriou 137 & Topali · Volos",
+        cardTagline: "our coffee? one in a billion",
+        heroTitle: "Our coffee? <em>One in a billion.</em>",
+        heroSub: "28is Oktovriou 137 & Topali, Volos · Espresso, smoothies & open toasts.",
+        browseMenu: "Browse Menu",
+        orderWolt: "Wolt Delivery",
+        orderEfood: "efood Delivery",
+        callBtn: "Call 24210 28188",
+        menuTitle: "Menu",
+        menuMeta: "In-store & Delivery",
+        catAll: "All",
+        catCoffee: "Coffee & Chocolate",
+        catSmoothies: "Smoothies & Cold",
+        catToasts: "Open Toasts",
+        hoursTitle: "Hours",
+        locTitle: "Location",
+        locSub: "Tap below for directions, to copy the street address, or to call.",
+        copyAddress: "Copy Address",
+        openMaps: "Google Maps",
+        callShort: "Call Store",
+        copiedMsg: "Copied: 28is Oktovriou 137, Volos 382 21",
+        openNow: "Open Now",
+        closedNow: "Closed Now"
+      },
+      el: {
+        navMenu: "Μενού",
+        navHours: "Ώρες",
+        navLocation: "Τοποθεσία",
+        eyebrow: "28ης Οκτωβρίου 137 & Τοπάλη · Βόλος",
+        cardTagline: "our coffee? one in a billion",
+        heroTitle: "Our coffee? <em>One in a billion.</em>",
+        heroSub: "28ης Οκτωβρίου 137 & Τοπάλη, Βόλος · Espresso, smoothies & open toasts.",
+        browseMenu: "Δες το Μενού",
+        orderWolt: "Wolt Delivery",
+        orderEfood: "efood Delivery",
+        callBtn: "Κλήση 24210 28188",
+        menuTitle: "Μενού",
+        menuMeta: "Κατάστημα & Delivery",
+        catAll: "Όλα",
+        catCoffee: "Καφέδες & Σοκολάτα",
+        catSmoothies: "Smoothies & Κρύα",
+        catToasts: "Open Toasts",
+        hoursTitle: "Ώρες",
+        locTitle: "Τοποθεσία",
+        locSub: "Πάτα παρακάτω για οδηγίες, αντιγραφή διεύθυνσης ή κλήση.",
+        copyAddress: "Αντιγραφή",
+        openMaps: "Google Maps",
+        callShort: "Κλήση",
+        copiedMsg: "Αντιγράφηκε: 28ης Οκτωβρίου 137, Βόλος 382 21",
+        openNow: "Ανοιχτά",
+        closedNow: "Κλειστά"
+      }
+    };
+
+    let currentLang = "en";
+    let currentFilter = "all";
+
+    function getVolosNow() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Europe/Athens",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+
+      const map = {};
+      for (const p of parts) {
+        if (p.type !== "literal") map[p.type] = p.value;
+      }
+
+      const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const dayIndex = dayMap[map.weekday] ?? now.getDay();
+      const minutes = Number(map.hour) * 60 + Number(map.minute);
+      return { dayIndex, minutes };
+    }
+
+    function isOpenNow() {
+      const { dayIndex, minutes } = getVolosNow();
+      const today = SCHEDULE.find((d) => d.dayIndex === dayIndex);
+      if (!today || today.openMin === null || today.closeMin === null) return false;
+      return minutes >= today.openMin && minutes < today.closeMin;
+    }
+
+    function renderOpenStatus() {
+      const open = isOpenNow();
+      const pill = document.getElementById("statusPill");
+      const text = document.getElementById("statusText");
+      pill.classList.toggle("is-open", open);
+      pill.classList.toggle("is-closed", !open);
+      text.textContent = open ? COPY[currentLang].openNow : COPY[currentLang].closedNow;
+    }
+
+    function renderMenu() {
+      const list = document.getElementById("menuList");
+      const filtered =
+        currentFilter === "all"
+          ? MENU_ITEMS
+          : MENU_ITEMS.filter((item) => item.category === currentFilter);
+
+      list.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="menu-row">
+            <div class="menu-row-top">
+              <h3 class="menu-name">${item.name[currentLang]}</h3>
+              <span class="menu-price">${item.price}</span>
+            </div>
+            <p class="menu-desc">${item.desc[currentLang]}</p>
+            <span class="menu-tag">${item.tag[currentLang]}</span>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderHours() {
+      const list = document.getElementById("hoursList");
+      list.innerHTML = SCHEDULE.map((row) => {
+        const timeText = typeof row.label === "string" ? row.label : row.label[currentLang];
+        return `
+          <li class="hours-row">
+            <span class="hours-day">${row.day[currentLang]}</span>
+            <span class="hours-time">${timeText}</span>
+          </li>
+        `;
+      }).join("");
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (COPY[lang][key] !== undefined) {
+          el.innerHTML = COPY[lang][key];
+        }
+      });
+
+      renderOpenStatus();
+      renderMenu();
+      renderHours();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMenu();
+      });
+    });
+
+    document.getElementById("copyAddressBtn").addEventListener("click", async () => {
+      const address = "28is Oktovriou 137, Volos 382 21";
+      const toast = document.getElementById("toastMsg");
+      try {
+        await navigator.clipboard.writeText(address);
+      } catch {}
+      toast.textContent = COPY[currentLang].copiedMsg;
+      setTimeout(() => {
+        toast.textContent = "";
+      }, 3000);
+    });
+
+    applyLanguage("en");
+  </script>
+</body>
+</html>
